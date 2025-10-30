@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotto</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --primary-hover-color: #2980b9;
+            --secondary-color: #2ecc71;
+            --secondary-hover-color: #27ae60;
+            --danger-color: #e74c3c;
+            --danger-hover-color: #c0392b;
+            --accent-color: #9b59b6;
+            --accent-hover-color: #8e44ad;
+            
+            --bg-color: #f4f7f9; 
+            --card-bg-color: #ffffff; 
+            --text-color-dark: #2c3e50;
+            --text-color-light: #5a6778;
+            --border-color: #e0e6ed;
+
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            
+            --border-radius-sm: 6px;
+            --border-radius-md: 12px;
+            
+            --box-shadow-light: 0 6px 12px rgba(0, 0, 0, 0.08);
+            --box-shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color-light);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+       
+        .card {
+            background-color: var(--card-bg-color);
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--box-shadow-light);
+            padding: 30px 35px;
+            margin-bottom: 25px;
+            width: 100%;
+            max-width: 550px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: var(--text-color-dark);
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        h2 {
+            color: var(--text-color-dark);
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+      
+        p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            color: var(--text-color-light);
+        }
+
+        button {
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            margin: 5px;
+            transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+            letter-spacing: 0.5px;
+            min-width: 100px;
+        }
+
+        button:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        button:active {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+      
+        .btn-primary { background-color: var(--primary-color); }
+        .btn-primary:hover { background-color: var(--primary-hover-color); }
+
+        .btn-secondary { background-color: var(--secondary-color); }
+        .btn-secondary:hover { background-color: var(--secondary-hover-color); }
+
+        .btn-danger { background-color: var(--danger-color); }
+        .btn-danger:hover { background-color: var(--danger-hover-color); }
+
+        .btn-accent { background-color: var(--accent-color); }
+        .btn-accent:hover { background-color: var(--accent-hover-color); }
+
+
+  
+        #number-display {
+            font-size: 3.5em;
+            font-weight: 700;
+            color: var(--danger-color);
+            margin: 20px 0;
+            padding: 10px 20px;
+            border-radius: var(--border-radius-sm);
+            background-color: var(--bg-color); 
+            display: inline-block; 
+            min-width: 80px; 
+            box-shadow: var(--box-shadow-inset);
+            line-height: 1;
+        }
+
+       
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            gap: 10px; 
+        }
+
+       
+        #lotto-numbers-display {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px dashed var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background-color: #fdfdfe; 
+            min-height: 2em;
+            font-size: 1.1em;
+            font-weight: 500;
+            color: var(--text-color-dark);
+            word-spacing: 5px;
+            letter-spacing: 1px;
+        }
+
+        #lotto-history-display {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-sm);
+            background-color: #f9fbfd;
+            text-align: left;
+            font-size: 0.9em;
+            color: var(--text-color-light);
+            max-height: 150px; /* To accommodate 5 history items */
+            overflow-y: auto; /* Enable scrolling if more than 5 items */
+        }
+
+        #lotto-history-display p {
+            margin-bottom: 5px;
+            padding-bottom: 5px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        #lotto-history-display p:last-child {
+            margin-bottom: 0;
+            border-bottom: none;
+        }
+
+     
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            .card {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.8em;
+            }
+            h2 {
+                font-size: 1.2em;
+            }
+            button {
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+            #number-display {
+                font-size: 3em;
+            }
+            .controls button {
+                flex-grow: 1;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+ 
+
+
+   
+    <div class="card">
+        <h2>generate Lotto Numbers</h2>
+        
+   
+
+
+    
+        <p>행운의 Lotto 번호를 생성해 보세요!</p>
+        <button class="btn-accent" onclick="generateLottoNumbers()">로또 번호 생성</button>
+        <div id="current-lotto-display">여기에 로또 번호가 표시됩니다.</div>
+        <div id="lotto-history-display"></div>
+    </div>
+
+    <script>        const currentLottoDisplay = document.getElementById('current-lotto-display');
+        const lottoHistoryDisplay = document.getElementById('lotto-history-display');
+        let lottoHistory = []; // To store history
+
+        function generateLottoNumbers() {
+            const lottoNumbers = new Set();
+            while (lottoNumbers.size < 6) {
+                const randomNumber = Math.floor(Math.random() * 45) + 1;
+                lottoNumbers.add(randomNumber);
+            }
+
+            const sortedNumbers = Array.from(lottoNumbers).sort((a, b) => a - b);
+            const newNumbersText = sortedNumbers.join(', ');
+
+            // Move current numbers to history if they exist
+            if (currentLottoDisplay.textContent && currentLottoDisplay.textContent !== '여기에 로또 번호가 표시됩니다.') {
+                lottoHistory.unshift(currentLottoDisplay.textContent); // Add to the beginning
+                if (lottoHistory.length > 5) {
+                    lottoHistory.pop(); // Keep only the last 5
+                }
+            }
+
+            // Update current display
+            currentLottoDisplay.textContent = newNumbersText;
+
+            // Update history display
+            lottoHistoryDisplay.innerHTML = lottoHistory.map((item, index) => `<p>${index + 1}. ${item}</p>`).join('');
+        }
+
+    </script>
+
+</body>
+</html>
